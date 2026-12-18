@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>JavaScript Promises</title>
+</head>
+
+<body>
+
+    <h1>Promise Example</h1>
+
+    <button onclick="checkResult()">Check Result</button>
+
+    <p id="output"></p>
+
+    <script>
+
+        function checkResult() {
+
+            let myPromise = new Promise(function (resolve, reject) {
+
+                let marks = 80;
+
+                if (marks >= 40) {
+
+                    resolve("Student Passed");
+
+                }
+                else {
+
+                    reject("Student Failed");
+
+                }
+
+            });
+
+            myPromise
+                .then(function (result) {
+
+                    document.getElementById("output").innerHTML = result;
+
+                })
+                .catch(function (error) {
+
+                    document.getElementById("output").innerHTML = error;
+
+                });
+
+        }
+
+    </script>
+
+</body>
+
+</html>
